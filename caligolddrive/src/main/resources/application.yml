@@ -1,0 +1,98 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: cali-gold-drive
+  main:
+    allow-circular-references: true
+  
+  # File Upload Configuration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+      enabled: true
+  
+  # MySQL Configuration for XAMPP
+  datasource:
+    url: jdbc:mysql://localhost:3306/caligolddrive?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: 
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    
+  # JPA Configuration for MySQL
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+    open-in-view: false
+  
+  # Flyway Migration Configuration
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    sql-migration-prefix: V
+    sql-migration-separator: __
+    sql-migration-suffixes: .sql
+  
+  redis:
+    host: localhost
+    port: 6379
+    timeout: 2000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+
+# File Upload Configuration (Cloudinary only)
+file:
+  upload:
+    allowed-types: jpg,jpeg,png,gif,webp
+    max-size: 10485760 # 10MB in bytes
+
+# Cloudinary Configuration
+cloudinary:
+  cloud-name: dd643wsb0
+  api-key: 287215318288781
+  api-secret: 4-i8C8BYbbg3Io87QqodDVZTqFc
+  url: cloudinary://287215318288781:4-i8C8BYbbg3Io87QqodDVZTqFc@dd643wsb0
+
+jwt:
+  secret: your-super-secure-256-bit-secret-key-for-cali-gold-drive-jwt-tokens-make-it-very-long
+  expiration: 86400000 # 24 hours
+
+# CORS configuration
+cors:
+  allowed-origins: "http://localhost:3000,http://127.0.0.1:3000,http://192.168.1.2:3000,http://127.0.0.1:5500,http://localhost:8080,http://localhost:5173,http://127.0.0.1:5173"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    com.caligolddrive: INFO
+    org.springframework.security: WARN
+    org.flywaydb: INFO
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
